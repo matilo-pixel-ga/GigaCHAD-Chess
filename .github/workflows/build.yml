@@ -9,10 +9,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Verify and extract sources
         run: |
-          echo '1537fbeba0f60abe5aa134d06142089b586665f00a8a27a15e11b1c56b8e14a0  GigaCHAD-Chess.zip' | shasum -a 256 -c
-          unzip -q GigaCHAD-Chess.zip
+          echo '6c184d4028e7228186f646d808100777566e2734f93b5cb641a151f9ba7cca5e  GigaCHAD-Chess-2.zip' | shasum -a 256 -c
+          unzip -q GigaCHAD-Chess-2.zip
       - name: Build unsigned iPhone app
-        working-directory: GigaCHAD
+        working-directory: GigaCHAD-2
         run: |
           xcodebuild -version
           if ! xcrun -sdk iphoneos -find metal; then xcodebuild -downloadComponent MetalToolchain; fi
@@ -20,5 +20,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: GigaCHAD-unsigned
-          path: GigaCHAD/build/GigaCHAD-unsigned.ipa
+          path: GigaCHAD-2/build/GigaCHAD-unsigned.ipa
           if-no-files-found: error
